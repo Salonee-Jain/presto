@@ -1,12 +1,17 @@
 import AsyncLock from "async-lock";
 import fs from "fs";
+import { fileURLToPath } from "url";
+import path from "path";
 import jwt from "jsonwebtoken";
 import { AccessError, InputError } from "./error.js";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const lock = new AsyncLock();
 
 const JWT_SECRET = "llamallamaduck";
-const DATABASE_FILE = "./database.json";
+const DATABASE_FILE = path.join(__dirname, "..", "database.json");
 const { KV_REST_API_URL, KV_REST_API_TOKEN, USE_VERCEL_KV } = process.env;
 /***************************************************************
                        State Management

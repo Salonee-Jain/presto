@@ -2,6 +2,7 @@ import bodyParser from "body-parser";
 import cors from "cors";
 import express from "express";
 import fs from "fs";
+import { fileURLToPath } from "url";
 import path from "path";
 import swaggerUi from "swagger-ui-express";
 import { AccessError, InputError } from "./error.js";
@@ -15,10 +16,13 @@ import {
   setStore,
 } from "./service.js";
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 const { PROD_BACKEND_PORT, USE_VERCEL_KV } = process.env;
 
 const swaggerDocument = JSON.parse(
-  fs.readFileSync(path.join(process.cwd(), "swagger.json"), "utf8")
+  fs.readFileSync(path.join(__dirname, "..", "swagger.json"), "utf8")
 );
 
 const app = express();
@@ -112,10 +116,17 @@ app.get("/", (req, res) => res.redirect("/docs"));
 
 app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-const port = USE_VERCEL_KV
-  ? PROD_BACKEND_PORT
-  : JSON.parse(fs.readFileSync("../frontend/backend.config.json")).BACKEND_PORT;
+if (!process.env.VERCEL) {
+  let port = PROD_BACKEND_PORT || 5005;
+  try {
+    const configPath = path.join(__dirname, "..", "..", "frontend", "backend.config.json");
+    port = JSON.parse(fs.readFileSync(configPath, "utf8")).BACKEND_PORT || port;
+  } catch {
+    /* config file missing — use default */
+  }
+  app.listen(port, () => {
+    console.log(`For API docs, navigate to http://localhost:${port}`);
+  });
+}
 
-app.listen(port, () => {
-  console.log(`For API docs, navigate to http://localhost:${port}`);
-});
+export default app;
