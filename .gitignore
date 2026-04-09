@@ -1,0 +1,7 @@
+*node_modules
+*database.json
+*.vscode
+*.idea
+*dist
+.env
+.DS_Store
