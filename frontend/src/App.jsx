@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE } from './config';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Box, CircularProgress } from '@mui/material';
 import Landing from './page/Landing';
@@ -23,7 +24,7 @@ function App() {
         return;
       }
 
-      const response = await axios.get('http://localhost:5005/store', {
+      const response = await axios.get(`${API_BASE}/store`, {
         headers: {
           Authorization: `Bearer ${token}`,
           Accept: 'application/json',

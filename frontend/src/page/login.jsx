@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import { useNavigate, Link as RouterLink } from 'react-router-dom';
 import {
   TextField,
@@ -26,7 +27,7 @@ function Login({ onLogin }) {
     setError(null);
     try {
       const response = await axios.post(
-        'http://localhost:5005/admin/auth/login',
+        `${API_BASE}/admin/auth/login`,
         { email, password },
         {
           headers: {

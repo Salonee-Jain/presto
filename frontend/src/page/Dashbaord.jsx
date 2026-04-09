@@ -6,6 +6,7 @@ import PresentationCard from '../components/PresentationCard';
 import NewPresentationDialog from '../components/NewPresentationDialog';
 import { buildSlideFromLayout } from '../slideLayouts';
 import axios from 'axios';
+import { API_BASE } from '../config';
 
 const Dashboard = ({ presentations, setPresentations }) => {
   const [isDialogOpen, setDialogOpen] = useState(false);
@@ -35,7 +36,7 @@ const Dashboard = ({ presentations, setPresentations }) => {
         },
       };
 
-      await axios.put('http://localhost:5005/store', payload, {
+      await axios.put(`${API_BASE}/store`, payload, {
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,

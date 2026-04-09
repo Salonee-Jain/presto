@@ -13,6 +13,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import CloseIcon from '@mui/icons-material/Close';
 import axios from 'axios';
+import { API_BASE } from '../config';
 import EditTitleDialog from '../components/EditTitleDialog';
 import EditThumbnailDialog from '../components/EditThumbnailDialog';
 import DeleteConfirmationDialog from '../components/DeleteConfirmationDialog';
@@ -144,7 +145,7 @@ const Presentation = ({ presentations, setPresentations }) => {
   const saveToBackend = async (updatedPresentations) => {
     try {
       const token = sessionStorage.getItem('token');
-      await axios.put('http://localhost:5005/store', { store: { presentations: updatedPresentations } }, {
+      await axios.put(`${API_BASE}/store`, { store: { presentations: updatedPresentations } }, {
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
